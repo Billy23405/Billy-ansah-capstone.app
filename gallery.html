@@ -1,0 +1,445 @@
+﻿<!DOCTYPE html>
+<!-- Tells the browser this is a modern HTML5 document -->
+
+<html lang="en">
+<!-- Sets the language to English for accessibility and search engines -->
+
+<head>
+<!-- The brain of the page: metadata, fonts, and scripts live here -->
+
+    <!-- Ensures special characters and symbols render correctly -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the layout scale properly on phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- A quick summary for search engines to read -->
+    <meta name="description" content="Gallery of BodyBell gym in Dansoman Sahara, Ghana.">
+
+    <!-- The label that shows up on the browser tab -->
+    <title>BodyBell | Gallery</title>
+
+    <!-- Pre-connects to Google's servers to load fonts faster -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Loads the Inter font in various weights -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Pulls in Tailwind CSS so we can use utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind settings: dark mode, brand colors, and font family -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#f97316',
+                        accent: '#fb923c'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Links to any custom styles we wrote outside of Tailwind -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<!-- The visible page: light background by default, swaps to dark mode if toggled -->
+<body class="bg-slate-50 font-sans text-slate-950 antialiased dark:bg-slate-950 dark:text-white">
+
+    <!-- ========================= -->
+    <!-- HEADER / NAVIGATION AREA -->
+    <!-- ========================= -->
+
+    <!-- Fixed navbar that sticks to the top with a blurred, semi-transparent background -->
+    <header id="site-header"
+        class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/90 backdrop-blur-xl">
+
+        <!-- Inner container that centers content and adds horizontal padding -->
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+
+            <!-- Logo link that takes users back to the homepage -->
+            <a href="index.html" class="group flex items-center gap-4">
+
+                <!-- Circular logo container with an orange ring and hover scale effect -->
+                <div
+                    class="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-orange-500 bg-black shadow-lg shadow-orange-500/20 transition duration-300 group-hover:scale-105">
+
+                    <!-- The actual gym logo image -->
+                    <img src="body bell images/360_F_422129557_tBylYldzJ5KjVTEdRLMkQIaYizThV1PE.jpg"
+                        alt="BodyBell Logo"
+                        class="h-full w-full object-contain p-2 bg-white">
+                        
+                </div>
+
+                <!-- Brand name and subtitle next to the logo -->
+                <div class="leading-none">
+
+                    <!-- "BODY" in white, "BELL" in orange for brand punch -->
+                    <h1 class="text-2xl font-black uppercase tracking-wide text-white">
+                        BODY<span class="text-orange-500">BELL</span>
+                    </h1>
+
+                    <!-- Tiny descriptor under the main name -->
+                    <p class="mt-1 text-[11px] uppercase tracking-[0.45em] text-orange-400">
+                        Gym
+                    </p>
+
+                </div>
+
+            </a>
+
+            <!-- Desktop navigation links, hidden on smaller screens -->
+            <nav class="hidden items-center gap-2 md:flex">
+
+                <!-- Home link -->
+                <a href="index.html"
+                    class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-300 transition duration-300 hover:bg-orange-500 hover:text-black">
+                    Home
+                </a>
+
+                <!-- About link -->
+                <a href="about-us.html"
+                    class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-300 transition duration-300 hover:bg-orange-500 hover:text-black">
+                    About
+                </a>
+
+                <!-- Gallery link — highlighted orange to show the active page -->
+                <a href="gallery.html"
+                    class="rounded-full bg-orange-500 px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-black transition duration-300 hover:scale-105">
+                    Gallery
+                </a>
+
+                <!-- Media link -->
+                <a href="media.html"
+                    class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-300 transition duration-300 hover:bg-orange-500 hover:text-black">
+                    Media
+                </a>
+
+                <!-- Contact link -->
+                <a href="contact.html"
+                    class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-300 transition duration-300 hover:bg-orange-500 hover:text-black">
+                    Contact
+                </a>
+
+            </nav>
+
+            <!-- Right side controls: theme switcher and mobile menu -->
+            <div class="flex items-center gap-3">
+
+                <!-- Dark/light mode toggle button, hidden on very small screens -->
+                <button id="theme-toggle"
+                    class="hidden rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-orange-300 transition hover:bg-orange-500 hover:text-black sm:flex">
+                    Theme
+                </button>
+
+                <!-- Hamburger menu button, only visible on mobile -->
+                <button id="mobile-toggle"
+                    class="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:border-orange-500 hover:bg-orange-500 hover:text-black md:hidden">
+
+                    <!-- Three-line hamburger icon SVG -->
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2">
+
+                        <path stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M4 6h16M4 12h16M4 18h16" />
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- Main page content starts here -->
+    <!-- Uses a custom fade-in class, no top padding so the hero sits flush under the navbar -->
+    <main class="page-fade">
+
+      
+        <!-- HERO / LANDING -->
+        
+
+        <!-- Full-width hero banner with a background image (A powerful squatting action shot) -->
+        <section class="relative overflow-hidden bg-cover bg-center"
+            style="background-image:url('https://z-cdn-media.chatglm.cn/files/0825e8b3-07e6-468c-8d82-43d5652f96db.jpg?auth_key=1878536044-63ec066c354f49fb892614bea84fd87e-0-abd6c0f04af4f51bb5111747c3396290');">
+
+            <!-- Semi-transparent dark overlay to make the white text pop -->
+            <div class="absolute inset-0 bg-black/70"></div>
+
+            <!-- Hero text container, positioned above the overlay -->
+            <div class="relative mx-auto max-w-7xl px-4 py-32 sm:px-6 lg:px-12">
+
+                <div class="max-w-3xl space-y-6 text-white">
+
+                    <!-- Small orange pill badge to label the page -->
+                    <span
+                        class="inline-flex rounded-full bg-orange-500/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-orange-200">
+                        Gallery
+                    </span>
+
+                    <!-- Big bold hero headline -->
+                    <h1 class="text-5xl font-black leading-tight sm:text-6xl">
+                        See BodyBell's gym, training sessions, and local atmosphere.
+                    </h1>
+
+                    <!-- Supporting description under the headline -->
+                    <p class="max-w-2xl text-lg leading-relaxed text-slate-300">
+                        Explore photos of our equipment, coached workouts, and the supportive training environment in Dansoman Sahara.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============== -->
+        <!-- GALLERY GRID -->
+        <!-- ============== -->
+
+        <!-- Centered wrapper for the photo gallery -->
+        <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-12">
+
+            <!-- Responsive grid: 1 column on mobile, 2 on tablet, 3 on desktop -->
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                <!-- Gallery Card 1: Training floor - Matched with pushup image -->
+                <a href="https://z-cdn-media.chatglm.cn/files/5b21b7d6-a917-450b-916b-415502c6f424.jpg?auth_key=1878536044-3788398dcf8c4ba58ed28e76c65cf6c6-0-a2419ec707366477ff7c6c081e9f08c4" class="group overflow-hidden rounded-[32px] bg-white/90 shadow-xl shadow-slate-900/10 transition will-change-transform hover:-translate-y-1 hover:shadow-2xl dark:bg-slate-900/80 dark:shadow-slate-950/20" aria-label="View gallery image 1">
+                    <!-- Image that zooms slightly when you hover the card. Pexels reference stored in code via data-source and alt -->
+                    <img src="https://z-cdn-media.chatglm.cn/files/5b21b7d6-a917-450b-916b-415502c6f424.jpg?auth_key=1878536044-3788398dcf8c4ba58ed28e76c65cf6c6-0-a2419ec707366477ff7c6c081e9f08c4" alt="BodyBell training floor - Photo by Mike Gles from Pexels" data-source="Pexels" class="h-80 w-full object-cover object-center transition duration-500 group-hover:scale-105">
+                    <div class="p-6">
+                        <p class="text-sm uppercase tracking-[0.3em] text-orange-400">Training floor</p>
+                        <p class="mt-3 text-slate-600 dark:text-slate-300">A bright, inviting training area for strength and conditioning.</p>
+                    </div>
+                </a>
+
+                <!-- Gallery Card 2: Group class - Matched with group laughing/interacting image -->
+                <a href="https://z-cdn-media.chatglm.cn/files/5f169c6d-26a2-49fa-832f-0cb920f98c64.jpg?auth_key=1878536044-b36ce785c191429d8d4b0201bc3208dc-0-d70bc22b030da890041969181b19a9b8" class="group overflow-hidden rounded-[32px] bg-white/90 shadow-xl shadow-slate-900/10 transition hover:-translate-y-1 hover:shadow-2xl dark:bg-slate-900/80 dark:shadow-slate-950/20" aria-label="View gallery image 2">
+                    <img src="https://z-cdn-media.chatglm.cn/files/5f169c6d-26a2-49fa-832f-0cb920f98c64.jpg?auth_key=1878536044-b36ce785c191429d8d4b0201bc3208dc-0-d70bc22b030da890041969181b19a9b8" alt="BodyBell workout class - Photo by Zeal Creative Studios from Pexels" data-source="Pexels" class="h-80 w-full object-cover object-center transition duration-500 group-hover:scale-105">
+                    <div class="p-6">
+                        <p class="text-sm uppercase tracking-[0.3em] text-orange-400">Group class</p>
+                        <p class="mt-3 text-slate-600 dark:text-slate-300">Community classes that feel welcoming and motivating.</p>
+                    </div>
+                </a>
+
+                <!-- Gallery Card 3: Equipment - Matched with weight racks/barbells image -->
+                <a href="https://z-cdn-media.chatglm.cn/files/3a4daec6-1a5e-4f83-8aa5-a1818f9d5a37.jpg?auth_key=1878536044-356122622d6e4868be7196e346bdbf61-0-6014c30f69477d9a15a25179b1a745d2" class="group overflow-hidden rounded-[32px] bg-white/90 shadow-xl shadow-slate-900/10 transition hover:-translate-y-1 hover:shadow-2xl dark:bg-slate-900/80 dark:shadow-slate-950/20" aria-label="View gallery image 3">
+                    <img src="https://z-cdn-media.chatglm.cn/files/3a4daec6-1a5e-4f83-8aa5-a1818f9d5a37.jpg?auth_key=1878536044-356122622d6e4868be7196e346bdbf61-0-6014c30f69477d9a15a25179b1a745d2" alt="BodyBell equipment area - Photo by Total Shape from Pexels" data-source="Pexels" class="h-80 w-full object-cover object-center transition duration-500 group-hover:scale-105">
+                    <div class="p-6">
+                        <p class="text-sm uppercase tracking-[0.3em] text-orange-400">Equipment</p>
+                        <p class="mt-3 text-slate-600 dark:text-slate-300">Free weights, machines, and functional space for every workout.</p>
+                    </div>
+                </a>
+
+                <!-- Gallery Card 4: Coaching - Matched with two men interacting by dumbbells image -->
+                <a href="https://z-cdn-media.chatglm.cn/files/a9789b23-198f-43c2-8f13-b72778e9812a.jpg?auth_key=1878536044-c903a989d9c141a4b83bf5f532474a35-0-4dba9e990797db058633a73bda6b8244" class="group overflow-hidden rounded-[32px] bg-white/90 shadow-xl shadow-slate-900/10 transition hover:-translate-y-1 hover:shadow-2xl dark:bg-slate-900/80 dark:shadow-slate-950/20" aria-label="View gallery image 4">
+                    <img src="https://z-cdn-media.chatglm.cn/files/a9789b23-198f-43c2-8f13-b72778e9812a.jpg?auth_key=1878536044-c903a989d9c141a4b83bf5f532474a35-0-4dba9e990797db058633a73bda6b8244" alt="BodyBell coaching - Photo by Abdelilah Hibat Allah from Pexels" data-source="Pexels" class="h-80 w-full object-cover object-center transition duration-500 group-hover:scale-105">
+                    <div class="p-6">
+                        <p class="text-sm uppercase tracking-[0.3em] text-orange-400">Coaching</p>
+                        <p class="mt-3 text-slate-600 dark:text-slate-300">On-floor trainers helping members stay consistent and safe.</p>
+                    </div>
+                </a>
+
+                <!-- Gallery Card 5: Progress - Matched with bench press image -->
+                <a href="https://z-cdn-media.chatglm.cn/files/184734ed-fdb1-46d7-bcc6-47695d6f2438.jpg?auth_key=1878536044-7c03174d9c584ba795d05182ee5c8c4f-0-ef9cf7b150d8ee09af81e1cd0f98ebb6" class="group overflow-hidden rounded-[32px] bg-white/90 shadow-xl shadow-slate-900/10 transition hover:-translate-y-1 hover:shadow-2xl dark:bg-slate-900/80 dark:shadow-slate-950/20" aria-label="View gallery image 5">
+                    <img src="https://z-cdn-media.chatglm.cn/files/184734ed-fdb1-46d7-bcc6-47695d6f2438.jpg?auth_key=1878536044-7c03174d9c584ba795d05182ee5c8c4f-0-ef9cf7b150d8ee09af81e1cd0f98ebb6" alt="BodyBell progress - Photo by Zeal Creative Studios from Pexels" data-source="Pexels" class="h-80 w-full object-cover object-center transition duration-500 group-hover:scale-105">
+                    <div class="p-6">
+                        <p class="text-sm uppercase tracking-[0.3em] text-orange-400">Progress</p>
+                        <p class="mt-3 text-slate-600 dark:text-slate-300">Members working toward stronger, healthier goals.</p>
+                    </div>
+                </a>
+
+                <!-- Gallery Card 6: Community - Matched with two men holding hands/smiling image -->
+                <a href="https://z-cdn-media.chatglm.cn/files/93b4e71a-d9d5-4ed8-bc4a-bb71b3e5ec67.jpg?auth_key=1878536044-cd372064915a4a0e9710149f80e2f9ec-0-a42b0105dccc61352b44314710795250" class="group overflow-hidden rounded-[32px] bg-white/90 shadow-xl shadow-slate-900/10 transition hover:-translate-y-1 hover:shadow-2xl dark:bg-slate-900/80 dark:shadow-slate-950/20" aria-label="View gallery image 6">
+                    <img src="https://z-cdn-media.chatglm.cn/files/93b4e71a-d9d5-4ed8-bc4a-bb71b3e5ec67.jpg?auth_key=1878536044-cd372064915a4a0e9710149f80e2f9ec-0-a42b0105dccc61352b44314710795250" alt="BodyBell gym community - Photo by Fire Flintq8 from Pexels" data-source="Pexels" class="h-80 w-full object-cover object-center transition duration-500 group-hover:scale-105">
+                    <div class="p-6">
+                        <p class="text-sm uppercase tracking-[0.3em] text-orange-400">Community</p>
+                        <p class="mt-3 text-slate-600 dark:text-slate-300">Local members supporting each other's training goals.</p>
+                    </div>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    
+    <!-- FOOTER SECTION -->
+  
+
+    <!-- Dark footer anchoring the bottom of the page -->
+    <footer class="relative overflow-hidden bg-black text-white">
+
+        <!-- Four-column grid layout for footer content -->
+        <div class="mx-auto grid max-w-7xl gap-14 px-6 py-20 lg:grid-cols-4">
+
+            <!-- Column 1: Brand logo and description -->
+            <div>
+
+                <!-- Footer logo and side text -->
+                <div class="flex items-center gap-4">
+
+                    <!-- Circular footer logo with orange border -->
+                    <div
+                        class="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-4 border-orange-500 bg-black">
+
+                        <img src="img/logo.png"
+                            alt="BodyBell Footer Logo"
+                            class="h-full w-full object-cover">
+
+                    </div>
+
+                    <div>
+
+                        <!-- Brand name, "BELL" in orange -->
+                        <h2 class="text-5xl font-black uppercase tracking-wide">
+                            BODY<span class="text-orange-500">BELL</span>
+                        </h2>
+
+                        <!-- Subtitle -->
+                        <p class="mt-2 text-sm uppercase tracking-[0.45em] text-orange-400">
+                            Gym
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Short paragraph about the gym's vibe -->
+                <p class="mt-8 max-w-sm text-lg leading-relaxed text-slate-300">
+                    Strength. Discipline. Community. BodyBell Gym is more than a gym. It’s a lifestyle built in Dansoman Sahara.
+                </p>
+
+            </div>
+
+            <!-- Column 2: Page navigation links -->
+            <div>
+
+                <h3 class="text-2xl font-black uppercase text-orange-500">
+                    Explore
+                </h3>
+
+                <!-- Orange underline accent -->
+                <div class="mt-4 h-1 w-14 rounded-full bg-orange-500"></div>
+
+                <!-- Link list -->
+                <ul class="mt-8 space-y-5 text-lg text-slate-300">
+                    <li><a href="index.html" class="transition hover:text-orange-500">Home</a></li>
+                    <li><a href="about-us.html" class="transition hover:text-orange-500">About Us</a></li>
+                    <li><a href="gallery.html" class="transition hover:text-orange-500">Gallery</a></li>
+                    <li><a href="media.html" class="transition hover:text-orange-500">Media</a></li>
+                    <li><a href="contact.html" class="transition hover:text-orange-500">Contact</a></li>
+                </ul>
+
+            </div>
+
+            <!-- Column 3: Programs list (non-interactive) -->
+            <div>
+
+                <h3 class="text-2xl font-black uppercase text-orange-500">
+                    Our Programs
+                </h3>
+
+                <!-- Orange underline accent -->
+                <div class="mt-4 h-1 w-14 rounded-full bg-orange-500"></div>
+
+                <!-- Program list -->
+                <ul class="mt-8 space-y-5 text-lg text-slate-300">
+                    <li>Strength Training</li>
+                    <li>Cardio & Mobility</li>
+                    <li>Weightlifting</li>
+                    <li>Personal Coaching</li>
+                    <li>Nutrition Support</li>
+                </ul>
+
+            </div>
+
+            <!-- Column 4: Contact details -->
+            <div>
+
+                <h3 class="text-2xl font-black uppercase text-orange-500">
+                    Contact Info
+                </h3>
+
+                <!-- Orange underline accent -->
+                <div class="mt-4 h-1 w-14 rounded-full bg-orange-500"></div>
+
+                <!-- Contact text blocks -->
+                <div class="mt-8 space-y-6 text-lg leading-relaxed text-slate-300">
+
+                    <p>hello@bodybellgh.com</p>
+
+                    <p>+233 54 71 65787</p>
+
+                    <p>Sahara Road, Dansoman<br>Accra, Ghana</p>
+
+                    <p>Mon - Sat: 5:30AM - 9:00PM</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom strip with copyright info -->
+        <div class="border-t border-white/10 px-6 py-8 text-center">
+
+            <p class="text-sm uppercase tracking-[0.25em] text-slate-400">
+                © 2026 BodyBell Gym · Designed by Billy Ansah
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- Simple script to handle dark/light mode toggling -->
+    <script>
+
+        // Grab the theme button from the page
+        const themeToggle = document.getElementById('theme-toggle');
+
+        // When clicked, flip the dark mode class and save the preference
+        themeToggle.addEventListener('click', () => {
+
+            // Toggle the dark class on the main html tag
+            document.documentElement.classList.toggle('dark');
+
+            // Save the current theme to local storage so it remembers next time
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+
+        });
+
+        // On page load, check if the user previously chose dark mode and apply it
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+
+    </script>
+    
+    <!-- Loads custom JavaScript for the site (like mobile menus or animations) -->
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

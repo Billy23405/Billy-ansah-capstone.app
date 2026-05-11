@@ -1,0 +1,368 @@
+﻿<head>
+    <meta charset="UTF-8">
+    <!-- Makes the layout scale properly on phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- A quick summary for search engines to read -->
+    <meta name="description" content="Contact BodyBell gym in Dansoman Sahara, Ghana.">
+    <!-- The label that shows up on the browser tab -->
+    <title>BodyBell | Contact</title>
+
+    <!-- Pre-connects to Google's servers to load fonts faster -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Loads the Inter font in various weights -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Pulls in Tailwind CSS so we can use utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Tailwind settings: dark mode, brand colors, and font family -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#f97316',
+                        accent: '#fb923c'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Links to any custom styles we wrote outside of Tailwind -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- The visible page: light background by default, swaps to dark mode if toggled -->
+<body class="bg-slate-50 text-slate-950 antialiased dark:bg-slate-950 dark:text-slate-100">
+    
+    <!-- Full-screen loading overlay that fades out once the page finishes loading -->
+    <div id="preloader" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950 text-white transition-opacity duration-500">
+        <!-- The spinning loading circle -->
+        <div class="loader" aria-hidden="true"></div>
+        <!-- Hidden text for screen readers -->
+        <span class="sr-only">Loading page</span>
+    </div>
+
+    <!-- Fixed navbar that sticks to the top, changes style in light/dark mode -->
+    <header id="site-header" class="fixed inset-x-0 top-0 z-40 border-b border-slate-200/70 bg-white/95 text-slate-950 backdrop-blur-sm transition duration-300 dark:border-slate-700/80 dark:bg-slate-950/95 dark:text-slate-100">
+        <!-- Inner container that centers content and adds padding -->
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+            
+            <!-- Logo link that takes users back to the homepage -->
+            <a href="index.html" class="group flex items-center gap-4">
+                <!-- Circular logo container with orange ring and hover scale effect -->
+                <div class="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-orange-500 bg-black shadow-lg shadow-orange-500/20 transition duration-300 group-hover:scale-105">
+                    <img src="body bell images/360_F_422129557_tBylYldzJ5KjVTEdRLMkQIaYizThV1PE.jpg" alt="BodyBell Logo" class="h-full w-full object-contain p-2 bg-white">
+                </div>
+                <!-- Brand name and subtitle next to the logo -->
+                <div class="leading-none">
+                    <!-- "BODY" in current text color, "BELL" in orange -->
+                    <h1 class="text-2xl font-black uppercase tracking-wide text-slate-950 dark:text-white">
+                        BODY<span class="text-orange-500">BELL</span>
+                    </h1>
+                    <!-- Tiny descriptor under the main name -->
+                    <p class="mt-1 text-[11px] uppercase tracking-[0.45em] text-orange-400">
+                        Gym
+                    </p>
+                </div>
+            </a>
+
+            <!-- Desktop navigation links, hidden on smaller screens -->
+            <nav class="hidden items-center gap-2 md:flex" aria-label="Primary navigation">
+                <!-- Home link -->
+                <a href="index.html" class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-600 transition duration-300 hover:bg-orange-500 hover:text-black dark:text-slate-300">Home</a>
+                <!-- About link -->
+                <a href="about-us.html" class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-600 transition duration-300 hover:bg-orange-500 hover:text-black dark:text-slate-300">About</a>
+                <!-- Gallery link -->
+                <a href="gallery.html" class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-600 transition duration-300 hover:bg-orange-500 hover:text-black dark:text-slate-300">Gallery</a>
+                <!-- Media link -->
+                <a href="media.html" class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-600 transition duration-300 hover:bg-orange-500 hover:text-black dark:text-slate-300">Media</a>
+                <!-- Contact link — highlighted orange to show the active page -->
+                <a href="contact.html" class="rounded-full bg-orange-500 px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-black transition duration-300 hover:scale-105">Contact</a>
+            </nav>
+
+            <!-- Right side controls: theme switcher and mobile menu -->
+            <div class="flex items-center gap-3">
+                <!-- Dark/light mode toggle button, hidden on very small screens -->
+                <button id="theme-toggle" class="hidden rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-orange-300 transition hover:bg-orange-500 hover:text-black sm:flex">Theme</button>
+                
+                <!-- Hamburger menu button, only visible on mobile -->
+                <button id="mobile-toggle" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-950 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-orange-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 md:hidden">
+                    <!-- Hidden text for screen readers -->
+                    <span class="sr-only">Open mobile menu</span>
+                    <!-- Three-line hamburger icon SVG -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile dropdown menu, hidden by default -->
+        <div id="mobile-menu" class="hidden border-t border-slate-200/70 bg-white/95 px-4 pb-4 dark:border-slate-700/80 dark:bg-slate-950/95 md:hidden">
+            <a href="index.html" class="block border-b border-slate-200/80 py-3 text-sm font-semibold text-slate-950 dark:border-slate-700/80 dark:text-slate-100">Home</a>
+            <a href="about-us.html" class="block border-b border-slate-200/80 py-3 text-sm font-semibold text-slate-950 dark:border-slate-700/80 dark:text-slate-100">About</a>
+            <a href="gallery.html" class="block border-b border-slate-200/80 py-3 text-sm font-semibold text-slate-950 dark:border-slate-700/80 dark:text-slate-100">Gallery</a>
+            <a href="media.html" class="block border-b border-slate-200/80 py-3 text-sm font-semibold text-slate-950 dark:border-slate-700/80 dark:text-slate-100">Media</a>
+            <!-- Active page link highlighted in orange -->
+            <a href="contact.html" class="block py-3 text-sm font-semibold text-orange-500 dark:text-orange-400">Contact</a>
+        </div>
+    </header>
+
+    <!-- Main page content (No top padding so hero sits flush under navbar) -->
+    <main class="page-fade">
+        <!-- Hero section with dark overlay on background image -->
+        <!-- Image Reference (In Code Only): Photo by Marcus Chan Media from Pexels -->
+        <section class="relative overflow-hidden bg-cover bg-center" style="background-image:url('https://z-cdn-media.chatglm.cn/files/e79e8093-d0f1-49ca-af95-47114eb300f7.jpg?auth_key=1878541095-026aaa0e415c4b9cb5f0ff74b56068ad-0-3073871a7f08347c4489acc9610c7b51');">
+            <!-- Semi-transparent dark overlay to make text pop -->
+            <div class="absolute inset-0 bg-slate-950/80"></div>
+            <!-- Hero text container, positioned above the overlay -->
+            <div class="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-12">
+                <div class="max-w-3xl space-y-6 text-slate-100">
+                    <!-- Small orange label -->
+                    <p class="text-sm uppercase tracking-[0.35em] text-orange-400">Contact</p>
+                    <!-- Big bold hero headline -->
+                    <h1 class="text-4xl font-black tracking-tight sm:text-5xl">Visit BodyBell in Dansoman Sahara.</h1>
+                    <!-- Supporting description -->
+                    <p class="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">Get in touch for membership, class schedules, or a gym walkthrough.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact info and form section -->
+        <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-12">
+            <!-- Two-column layout: details on left, form on right -->
+            <div class="grid gap-12 lg:grid-cols-2">
+                <!-- Left column: Contact details card -->
+                <div class="rounded-[32px] border border-slate-200/80 bg-white/90 p-8 shadow-2xl shadow-slate-900/10 dark:border-slate-700/80 dark:bg-slate-900/80 dark:shadow-slate-950/20">
+                    <!-- Small orange label -->
+                    <p class="text-sm uppercase tracking-[0.35em] text-orange-400">Get in touch</p>
+                    <!-- Section heading -->
+                    <h2 class="mt-4 text-3xl font-semibold text-slate-950 dark:text-white">Our address and contact details.</h2>
+                    <!-- Contact detail blocks -->
+                    <div class="mt-8 space-y-8 text-slate-600 dark:text-slate-300">
+                        <!-- Address -->
+                        <div>
+                            <p class="font-semibold text-slate-950 dark:text-white">Location</p>
+                            <p class="mt-2">BodyBell Gym, Sahara Road, Dansoman, Accra, Ghana</p>
+                        </div>
+                        <!-- Phone number -->
+                        <div>
+                            <p class="font-semibold text-slate-950 dark:text-white">Phone</p>
+                            <p class="mt-2">+233 55 461 8012</p>
+                        </div>
+                        <!-- Email -->
+                        <div>
+                            <p class="font-semibold text-slate-950 dark:text-white">Email</p>
+                            <p class="mt-2">hello@bodybellgh.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right column: Contact form card -->
+                <div class="rounded-[32px] border border-slate-200/80 bg-white/90 p-8 shadow-2xl shadow-slate-900/10 dark:border-slate-700/80 dark:bg-slate-900/80 dark:shadow-slate-950/20">
+                    <!-- The actual form element -->
+                    <form class="space-y-6" action="#" method="post">
+                        <!-- Name input field -->
+                        <label class="block text-sm font-semibold text-slate-950 dark:text-white" for="name">Name</label>
+                        <input id="name" type="text" name="name" placeholder="Your name" class="input-field" required>
+                        <!-- Email input field -->
+                        <label class="block text-sm font-semibold text-slate-950 dark:text-white" for="email">Email</label>
+                        <input id="email" type="email" name="email" placeholder="name@example.com" class="input-field" required>
+                        <!-- Message textarea -->
+                        <label class="block text-sm font-semibold text-slate-950 dark:text-white" for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="How can we help?" class="input-field resize-none" required></textarea>
+                        <!-- Submit button -->
+                        <button type="submit" class="inline-flex w-full items-center justify-center rounded-full bg-orange-400 px-6 py-3 text-sm font-semibold uppercase tracking-[0.24em] text-slate-950 transition hover:bg-orange-300">Send message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Google Maps embed section -->
+        <section class="border-t border-slate-200/70 bg-slate-100 py-16 dark:border-slate-700/70 dark:bg-slate-950/70">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
+                <!-- Map container with rounded corners -->
+                <div class="overflow-hidden rounded-[32px] border border-slate-200/80 bg-white/90 dark:border-slate-700/80 dark:bg-slate-900/80">
+                    <!-- Google Maps iframe pointing to Dansoman, Accra -->
+                    <iframe title="BodyBell map location" class="h-96 w-full border-0" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.4479744271984!2d-0.29089948547817306!3d5.586788795660368!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf9cce1e9fa9b3%3A0x79d53b7b5ecfad7c!2sDansoman%2C%20Accra%2C%20Ghana!5e0!3m2!1sen!2sgh!4v1700000000000!5m2!1sen!2sgh"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Floating scroll-to-top button, hidden by default -->
+    <button id="back-to-top" aria-label="Back to top" class="back-to-top hidden rounded-full bg-orange-400 px-3 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-orange-500/30 focus:outline-none focus:ring-2 focus:ring-orange-300">↑ Top</button>
+
+    <!-- ================= -->
+    <!-- PREMIUM DARK FOOTER -->
+    <!-- ================= -->
+    <footer class="relative overflow-hidden bg-black text-white">
+
+        <!-- Four-column grid layout for footer content -->
+        <div class="mx-auto grid max-w-7xl gap-14 px-6 py-20 lg:grid-cols-4">
+
+            <!-- Column 1: Brand logo and description -->
+            <div>
+
+                <!-- Footer logo and side text -->
+                <div class="flex items-center gap-4">
+
+                    <!-- Circular footer logo with orange border -->
+                    <div
+                        class="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-4 border-orange-500 bg-black">
+
+                        <img src="img/logo.png"
+                            alt="BodyBell Footer Logo"
+                            class="h-full w-full object-cover">
+
+                    </div>
+
+                    <div>
+
+                        <!-- Brand name, "BELL" in orange -->
+                        <h2 class="text-5xl font-black uppercase tracking-wide">
+                            BODY<span class="text-orange-500">BELL</span>
+                        </h2>
+
+                        <!-- Subtitle -->
+                        <p class="mt-2 text-sm uppercase tracking-[0.45em] text-orange-400">
+                            Gym
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Short paragraph about the gym's vibe -->
+                <p class="mt-8 max-w-sm text-lg leading-relaxed text-slate-300">
+                    Strength. Discipline. Community. BodyBell Gym is more than a gym. It’s a lifestyle built in Dansoman Sahara.
+                </p>
+
+            </div>
+
+            <!-- Column 2: Page navigation links -->
+            <div>
+
+                <h3 class="text-2xl font-black uppercase text-orange-500">
+                    Explore
+                </h3>
+
+                <!-- Orange underline accent -->
+                <div class="mt-4 h-1 w-14 rounded-full bg-orange-500"></div>
+
+                <!-- Link list -->
+                <ul class="mt-8 space-y-5 text-lg text-slate-300">
+                    <li><a href="index.html" class="transition hover:text-orange-500">Home</a></li>
+                    <li><a href="about-us.html" class="transition hover:text-orange-500">About Us</a></li>
+                    <li><a href="gallery.html" class="transition hover:text-orange-500">Gallery</a></li>
+                    <li><a href="media.html" class="transition hover:text-orange-500">Media</a></li>
+                    <li><a href="contact.html" class="transition hover:text-orange-500">Contact</a></li>
+                </ul>
+
+            </div>
+
+            <!-- Column 3: Programs list (non-interactive) -->
+            <div>
+
+                <h3 class="text-2xl font-black uppercase text-orange-500">
+                    Our Programs
+                </h3>
+
+                <!-- Orange underline accent -->
+                <div class="mt-4 h-1 w-14 rounded-full bg-orange-500"></div>
+
+                <!-- Program list -->
+                <ul class="mt-8 space-y-5 text-lg text-slate-300">
+                    <li>Strength Training</li>
+                    <li>Cardio & Mobility</li>
+                    <li>Weightlifting</li>
+                    <li>Personal Coaching</li>
+                    <li>Nutrition Support</li>
+                </ul>
+
+            </div>
+
+            <!-- Column 4: Contact details -->
+            <div>
+
+                <h3 class="text-2xl font-black uppercase text-orange-500">
+                    Contact Info
+                </h3>
+
+                <!-- Orange underline accent -->
+                <div class="mt-4 h-1 w-14 rounded-full bg-orange-500"></div>
+
+                <!-- Contact text blocks -->
+                <div class="mt-8 space-y-6 text-lg leading-relaxed text-slate-300">
+
+                    <p>hello@bodybellgh.com</p>
+
+                    <!-- Updated phone number -->
+                    <p>+233 55 461 8012</p>
+
+                    <p>Sahara Road, Dansoman<br>Accra, Ghana</p>
+
+                    <p>Mon - Sat: 5:30AM - 9:00PM</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom strip with copyright info -->
+        <div class="border-t border-white/10 px-6 py-8 text-center">
+
+            <p class="text-sm uppercase tracking-[0.25em] text-slate-400">
+                © 2026 BodyBell Gym · Designed by Billy Ansah
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- Page interaction scripts -->
+    <script>
+        // 1. Preloader Script: Fades out the loading screen once the page fully loads
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500); // Matches the 500ms transition on the div
+            }
+        });
+
+        // 2. Theme Toggle Script: Switches dark mode on/off and saves the choice
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        // Checks saved theme preference on load
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+
+        // 3. Mobile Menu Script: Opens and closes the hamburger menu
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileToggle && mobileMenu) {
+            mobileToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+
+    <!-- Loads custom JavaScript for the site (like scroll animations) -->
+    <script src="js/main.js"></script>
+</body>

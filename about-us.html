@@ -1,0 +1,628 @@
+﻿<!DOCTYPE html>
+<!-- Standard HTML5 document type declaration -->
+
+<html lang="en">
+<!-- English language setting for accessibility and SEO -->
+
+<head>
+<!-- Metadata and resource links live here -->
+
+    <!-- Character encoding that supports symbols and special characters -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the layout adapt properly to phone and tablet screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Short description for search engines to display in results -->
+    <meta name="description" content="About BodyBell gym in Dansoman Sahara, Ghana.">
+
+    <!-- This shows up as the browser tab label -->
+    <title>BodyBell | About</title>
+
+    <!-- Pre-connects to Google's font server for faster loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Pre-connects to the cross-origin font file server -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Loads the Inter font family in multiple weights -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Pulls in Tailwind CSS from the CDN so we can use utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind configuration -->
+    <script>
+        tailwind.config = {
+            // Enables class-based dark mode toggling
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    // Brand orange and a lighter accent shade
+                    colors: {
+                        brand: '#f97316',
+                        accent: '#fb923c'
+                    },
+                    // Sets Inter as the default sans-serif font
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+
+<!-- Page body: light by default, flips to dark mode when the class is toggled -->
+<body class="bg-slate-50 font-sans text-slate-950 antialiased dark:bg-slate-950 dark:text-white">
+
+    
+    <!--NAVIGATION BAR -->
+   
+    <!-- Sticks to the top, blurs the background, semi-transparent dark -->
+    <header id="site-header"
+        class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/90 backdrop-blur-xl">
+
+        <!-- Inner wrapper that centers content and adds horizontal padding -->
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+
+            <!-- Clickable logo that takes you back to the homepage -->
+            <a href="index.html" class="group flex items-center gap-4">
+
+                <!-- Circular logo container with an orange border and glow effect -->
+                <div
+                    class="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-orange-500 bg-black shadow-lg shadow-orange-500/20 transition duration-300 group-hover:scale-105">
+
+                    <!-- The actual gym logo image, padded and constrained inside the circle -->
+                    <img src="body bell images/360_F_422129557_tBylYldzJ5KjVTEdRLMkQIaYizThV1PE.jpg"
+                        alt="BodyBell Logo"
+                        class="h-full w-full object-contain p-2 bg-white">
+
+                </div>
+
+                <!-- Brand name and subtitle sitting next to the logo -->
+                <div class="leading-none">
+
+                    <!-- "BODY" in white, "BELL" in orange for brand emphasis -->
+                    <h1 class="text-2xl font-black uppercase tracking-wide text-white">
+                        BODY<span class="text-orange-500">BELL</span>
+                    </h1>
+
+                    <!-- Tiny label underneath the brand name -->
+                    <p class="mt-1 text-[11px] uppercase tracking-[0.45em] text-orange-400">
+                        Gym
+                    </p>
+
+                </div>
+
+            </a>
+
+            <!-- Desktop-only navigation links, hidden on smaller screens -->
+            <nav class="hidden items-center gap-2 md:flex">
+
+                <!-- Home link — default inactive style -->
+                <a href="index.html"
+                    class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-300 transition duration-300 hover:bg-orange-500 hover:text-black">
+                    Home
+                </a>
+
+                <!-- About link — highlighted as the current page -->
+                <a href="about-us.html"
+                    class="rounded-full bg-orange-500 px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-black transition duration-300 hover:scale-105">
+                    About
+                </a>
+
+                <!-- Gallery link -->
+                <a href="gallery.html"
+                    class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-300 transition duration-300 hover:bg-orange-500 hover:text-black">
+                    Gallery
+                </a>
+
+                <!-- Media link -->
+                <a href="media.html"
+                    class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-300 transition duration-300 hover:bg-orange-500 hover:text-black">
+                    Media
+                </a>
+
+                <!-- Contact link -->
+                <a href="contact.html"
+                    class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-300 transition duration-300 hover:bg-orange-500 hover:text-black">
+                    Contact
+                </a>
+
+            </nav>
+
+            <!-- Right-side controls: theme toggle and mobile menu button -->
+            <div class="flex items-center gap-3">
+
+                <!-- Dark/light mode switcher, hidden on very small screens -->
+                <button id="theme-toggle"
+                    class="hidden rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-orange-300 transition hover:bg-orange-500 hover:text-black sm:flex">
+
+                    Theme
+
+                </button>
+
+                <!-- Hamburger icon button, only visible on mobile -->
+                <button id="mobile-toggle"
+                    class="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:border-orange-500 hover:bg-orange-500 hover:text-black md:hidden">
+
+                    <!-- Three-line hamburger SVG icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2">
+
+                        <!-- Three horizontal lines representing the menu -->
+                        <path stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M4 6h16M4 12h16M4 18h16" />
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    
+    <!-- PAGE CONTENT STARTS HERE -->
+    
+
+    <!-- Top padding pushes content below the fixed navbar -->
+    <main class="pt-20">
+
+        
+        <!-- HERO BANNER -->
+       
+
+        <!-- Full-width hero with a background image -->
+        <!-- Image Reference  Photo by Victor Freitas from Pexels -->
+        <section class="relative overflow-hidden bg-cover bg-center"
+            style="background-image:url('https://z-cdn-media.chatglm.cn/files/54b3f880-c059-436d-a0bf-a9a3ac0ebc4a.jpg?auth_key=1878534751-a1827fda8e1f40f7970b23ab5d12a9c9-0-33d9f95559fc88077f65c902bbb91caf');">
+
+            <!-- Semi-transparent black overlay to make text readable on any image -->
+            <div class="absolute inset-0 bg-black/75"></div>
+
+            <!-- Hero text content, positioned above the overlay -->
+            <div class="relative mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-12">
+
+                <div class="max-w-3xl space-y-6 text-white">
+
+                    <!-- Small orange label above the heading -->
+                    <p class="text-sm uppercase tracking-[0.35em] text-orange-400">
+                        About BodyBell
+                    </p>
+
+                    <!-- Big bold hero headline -->
+                    <h1 class="text-5xl font-black leading-tight sm:text-6xl">
+                        A gym with local roots, strong coaching, and community energy.
+                    </h1>
+
+                    <!-- Supporting paragraph that adds context -->
+                    <p class="max-w-2xl text-lg leading-relaxed text-slate-300">
+                        BodyBell brings consistent training to Dansoman Sahara. Our programming, equipment, and support are built around everyday Ghanaian lives.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+     
+        <!-- MISSION SECTION -->
+     
+
+        <!-- Centered container with generous vertical breathing room -->
+        <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-12">
+
+            <!-- Two-column layout: text on the left, image on the right -->
+            <div class="grid gap-16 lg:grid-cols-2 lg:items-center">
+
+                <!-- Left column: mission text and mini cards -->
+                <div>
+
+                    <!-- Small orange eyebrow label -->
+                    <p class="text-sm uppercase tracking-[0.35em] text-orange-400">
+                        Our mission
+                    </p>
+
+                    <!-- Section heading -->
+                    <h2 class="mt-4 text-4xl font-black text-slate-900 dark:text-white">
+                        Train with clarity, not complexity.
+                    </h2>
+
+                    <!-- Mission statement paragraph -->
+                    <p class="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+                        We make it simple for local members to build strength and improve health through guided workouts, clean facilities, and achievable programs.
+                    </p>
+
+                    <!-- Two small info cards side by side -->
+                    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+
+                        <!-- Community card -->
+                        <div
+                            class="rounded-[32px] bg-white p-8 shadow-xl shadow-slate-900/5 dark:bg-slate-900">
+
+                            <!-- Card label -->
+                            <p class="text-sm uppercase tracking-[0.35em] text-orange-500">
+                                Community
+                            </p>
+
+                            <!-- Card description -->
+                            <p class="mt-4 text-slate-600 dark:text-slate-300">
+                                A welcoming place for beginners and regulars alike.
+                            </p>
+
+                        </div>
+
+                        <!-- Results card -->
+                        <div
+                            class="rounded-[32px] bg-white p-8 shadow-xl shadow-slate-900/5 dark:bg-slate-900">
+
+                            <!-- Card label -->
+                            <p class="text-sm uppercase tracking-[0.35em] text-orange-500">
+                                Results
+                            </p>
+
+                            <!-- Card description -->
+                            <p class="mt-4 text-slate-600 dark:text-slate-300">
+                                Progress built through consistency, effort and smart support.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Right column: mission image with rounded corners -->
+                <!-- Image Reference  Photo by Ketut Subiyanto from Pexels -->
+                <div class="overflow-hidden rounded-[32px]">
+
+                    <!-- Image that fills its container while keeping aspect ratio -->
+                    <img src="https://z-cdn-media.chatglm.cn/files/211b23d8-da99-4f2a-b04a-8827c307003d.jpg?auth_key=1878534751-8f7230ab28fa401f8e3eba103667ee0e-0-4e4368d815cd1e2cef958259aaf6ae5f"
+                        alt="BodyBell coaching - Man training with medicine ball"
+                        class="h-full w-full object-cover">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        
+        <!-- FEATURES SECTION -->
+      
+
+        <!-- Light background to visually separate from the mission section -->
+        <section class="bg-slate-100 py-20 dark:bg-slate-900">
+
+            <!-- Centered content wrapper -->
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
+
+                <!-- Section heading block, centered and constrained -->
+                <div class="mx-auto mb-16 max-w-3xl text-center">
+
+                    <!-- Orange eyebrow text -->
+                    <p class="text-sm uppercase tracking-[0.35em] text-orange-500">
+                        Why Train At BodyBell
+                    </p>
+
+                    <!-- Main section headline -->
+                    <h2 class="mt-5 text-5xl font-black leading-tight text-slate-900 dark:text-white">
+                        Everything you need to become stronger, healthier, and more confident.
+                    </h2>
+
+                    <!-- Supporting description -->
+                    <p class="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+                        BodyBell combines expert coaching, quality equipment, and a motivating community to help you stay consistent and achieve real results.
+                    </p>
+
+                </div>
+
+                <!-- Four-column feature card grid, stacks on smaller screens -->
+                <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+                    <!-- ---- Card 1: Body Strength ---- -->
+                    <article
+                        class="rounded-[32px] bg-black p-10 shadow-2xl transition duration-300 hover:-translate-y-2 hover:shadow-orange-500/20">
+
+                        <!-- Category label -->
+                        <p class="text-sm uppercase tracking-[0.35em] text-orange-500">
+                            Body Strength
+                        </p>
+
+                        <!-- Short orange accent bar for visual flair -->
+                        <div class="mt-5 h-[3px] w-16 rounded-full bg-orange-500"></div>
+
+                        <!-- Bold card headline -->
+                        <h3 class="mt-10 text-5xl font-black leading-tight text-white">
+                            Build raw power
+                        </h3>
+
+                        <!-- Card body text -->
+                        <p class="mt-8 text-lg leading-relaxed text-slate-300">
+                            Train with structured lifting sessions designed to improve strength, endurance, and total body performance.
+                        </p>
+
+                    </article>
+
+                    <!-- ---- Card 2: Healthy Lifestyle ---- -->
+                    <article
+                        class="rounded-[32px] bg-black p-10 shadow-2xl transition duration-300 hover:-translate-y-2 hover:shadow-orange-500/20">
+
+                        <!-- Category label -->
+                        <p class="text-sm uppercase tracking-[0.35em] text-orange-500">
+                            Healthy Lifestyle
+                        </p>
+
+                        <!-- Orange accent bar -->
+                        <div class="mt-5 h-[3px] w-16 rounded-full bg-orange-500"></div>
+
+                        <!-- Bold card headline -->
+                        <h3 class="mt-10 text-5xl font-black leading-tight text-white">
+                            Eat smarter daily
+                        </h3>
+
+                        <!-- Card body text -->
+                        <p class="mt-8 text-lg leading-relaxed text-slate-300">
+                            Get simple nutrition guidance that supports your workouts and helps you maintain consistent energy.
+                        </p>
+
+                    </article>
+
+                    <!-- ---- Card 3: Expert Coaching ---- -->
+                    <article
+                        class="rounded-[32px] bg-black p-10 shadow-2xl transition duration-300 hover:-translate-y-2 hover:shadow-orange-500/20">
+
+                        <!-- Category label -->
+                        <p class="text-sm uppercase tracking-[0.35em] text-orange-500">
+                            Expert Coaching
+                        </p>
+
+                        <!-- Orange accent bar -->
+                        <div class="mt-5 h-[3px] w-16 rounded-full bg-orange-500"></div>
+
+                        <!-- Bold card headline -->
+                        <h3 class="mt-10 text-5xl font-black leading-tight text-white">
+                            Train with guidance
+                        </h3>
+
+                        <!-- Card body text -->
+                        <p class="mt-8 text-lg leading-relaxed text-slate-300">
+                            Our trainers help you improve your form, stay motivated, and reach your fitness goals faster.
+                        </p>
+
+                    </article>
+
+                    <!-- ---- Card 4: Gym Community ---- -->
+                    <article
+                        class="rounded-[32px] bg-black p-10 shadow-2xl transition duration-300 hover:-translate-y-2 hover:shadow-orange-500/20">
+
+                        <!-- Category label -->
+                        <p class="text-sm uppercase tracking-[0.35em] text-orange-500">
+                            Gym Community
+                        </p>
+
+                        <!-- Orange accent bar -->
+                        <div class="mt-5 h-[3px] w-16 rounded-full bg-orange-500"></div>
+
+                        <!-- Bold card headline -->
+                        <h3 class="mt-10 text-5xl font-black leading-tight text-white">
+                            Stay inspired together
+                        </h3>
+
+                        <!-- Card body text -->
+                        <p class="mt-8 text-lg leading-relaxed text-slate-300">
+                            Join a supportive fitness environment where members motivate each other and grow together.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    
+
+    <!-- Dark footer that anchors the bottom of every page -->
+    <footer class="relative overflow-hidden bg-black text-white">
+
+        <!-- Four-column grid: brand, explore links, programs, and contact info -->
+        <div class="mx-auto grid max-w-7xl gap-14 px-6 py-20 lg:grid-cols-4">
+
+            <!-- ---- Brand column ---- -->
+            <div>
+
+                <!-- Logo and brand name side by side -->
+                <div class="flex items-center gap-4">
+
+                    <!-- Circular footer logo with thick orange ring -->
+                    <div
+                        class="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-4 border-orange-500 bg-black">
+
+                        <!-- Footer logo image -->
+                        <img src="img/dumbbell-logo.jpg"
+                            alt="BodyBell Footer Logo"
+                            class="h-full w-full object-contain p-2 bg-white">
+
+                    </div>
+
+                    <!-- Brand text next to the logo -->
+                    <div>
+
+                        <!-- Large brand name, "BELL" in orange -->
+                        <h2 class="text-5xl font-black uppercase tracking-wide">
+                            BODY<span class="text-orange-500">BELL</span>
+                        </h2>
+
+                        <!-- Subtitle label -->
+                        <p class="mt-2 text-sm uppercase tracking-[0.45em] text-orange-400">
+                            Gym
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Brief brand description -->
+                <p class="mt-8 max-w-sm text-lg leading-relaxed text-slate-300">
+                    Strength. Discipline. Community. BodyBell Gym is built for people who want real progress and a strong local fitness culture.
+                </p>
+
+            </div>
+
+            <!-- ---- Explore column: page navigation links ---- -->
+            <div>
+
+                <!-- Column heading -->
+                <h3 class="text-2xl font-black uppercase text-orange-500">
+                    Explore
+                </h3>
+
+                <!-- Orange underline beneath the heading -->
+                <div class="mt-4 h-1 w-14 rounded-full bg-orange-500"></div>
+
+                <!-- Navigation link list -->
+                <ul class="mt-8 space-y-5 text-lg text-slate-300">
+
+                    <!-- Home page link -->
+                    <li><a href="index.html" class="transition hover:text-orange-500">Home</a></li>
+
+                    <!-- About page link -->
+                    <li><a href="about-us.html" class="transition hover:text-orange-500">About Us</a></li>
+
+                    <!-- Gallery page link -->
+                    <li><a href="gallery.html" class="transition hover:text-orange-500">Gallery</a></li>
+
+                    <!-- Media page link -->
+                    <li><a href="media.html" class="transition hover:text-orange-500">Media</a></li>
+
+                    <!-- Contact page link -->
+                    <li><a href="contact.html" class="transition hover:text-orange-500">Contact</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- ---- Programs column: list of gym offerings ---- -->
+            <div>
+
+                <!-- Column heading -->
+                <h3 class="text-2xl font-black uppercase text-orange-500">
+                    Our Programs
+                </h3>
+
+                <!-- Orange underline -->
+                <div class="mt-4 h-1 w-14 rounded-full bg-orange-500"></div>
+
+                <!-- Program list (non-interactive, just informational) -->
+                <ul class="mt-8 space-y-5 text-lg text-slate-300">
+
+                    <li>Strength Training</li>
+                    <li>Cardio & Mobility</li>
+                    <li>Weightlifting</li>
+                    <li>Personal Coaching</li>
+                    <li>Nutrition Support</li>
+
+                </ul>
+
+            </div>
+
+            <!-- ---- Contact Info column ---- -->
+            <div>
+
+                <!-- Column heading -->
+                <h3 class="text-2xl font-black uppercase text-orange-500">
+                    Contact Info
+                </h3>
+
+                <!-- Orange underline -->
+                <div class="mt-4 h-1 w-14 rounded-full bg-orange-500"></div>
+
+                <!-- Contact details: email, phone, address, hours -->
+                <div class="mt-8 space-y-6 text-lg leading-relaxed text-slate-300">
+
+                    <!-- Email address -->
+                    <p>hello@bodybellgh.com</p>
+
+                    <!-- Phone number -->
+                    <p>+233 54 71 65787</p>
+
+                    <!-- Physical location, two lines -->
+                    <p>
+                        Sahara Road, Dansoman<br>
+                        Accra, Ghana
+                    </p>
+
+                    <!-- Operating hours -->
+                    <p>
+                        Mon - Sat: 5:30AM - 9:00PM
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Thin divider line separating the footer bottom bar -->
+        <div class="border-t border-white/10 px-6 py-8 text-center">
+
+            <!-- Copyright and designer credit -->
+            <p class="text-sm uppercase tracking-[0.25em] text-slate-400">
+                © 2026 BodyBell Gym · Designed by Billy Ansah
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- ========================= -->
+    <!-- THEME TOGGLE LOGIC -->
+    <!-- ========================= -->
+
+    <script>
+
+        // Grab the theme toggle button from the page
+        const themeToggle = document.getElementById('theme-toggle');
+
+        // When clicked, flip the dark class on the root element
+        themeToggle.addEventListener('click', () => {
+
+            // Toggle the dark class on <html>
+            document.documentElement.classList.toggle('dark');
+
+            // Remember the user's preference in localStorage
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+
+        });
+
+        // On page load, check if the user previously chose dark mode and apply it
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<!-- Tells the browser this is a modern HTML5 document -->
+
+<html lang="en" class="dark">
+<!-- Sets language to English and starts the page in dark mode by default -->
+
+<head>
+<!-- The brain of the page: metadata, fonts, and scripts live here -->
+
+    <!-- Ensures special characters and symbols render correctly -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the layout scale properly on phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- A quick summary for search engines to read -->
+    <meta name="description" content="BodyBell Media Hub - News and Training Updates.">
+
+    <!-- The label that shows up on the browser tab -->
+    <title>BodyBell | Media</title>
+
+    <!-- Pre-connects to Google's servers to load fonts faster -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Loads the Inter font in various weights -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Pulls in Tailwind CSS so we can use utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind settings: dark mode, brand colors, and font family -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { brand: '#f97316' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for the loading spinner and bento card hover effects -->
+    <style>
+        /* Spinning loader animation styles */
+        .loader { border: 3px solid rgba(255, 255, 255, 0.1); border-top: 3px solid #f97316; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+        /* The actual spin keyframes */
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        /* Class added to fade out the preloader when the page is ready */
+        .preloader-hidden { opacity: 0; visibility: hidden; transition: all 0.5s ease-out; }
+        
+        /* Glassmorphism style for the bento cards */
+        .bento-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.3s ease; }
+        /* Dark mode tweak for bento cards */
+        .dark .bento-card { background: rgba(15, 23, 42, 0.5); }
+        /* Hover effect: orange border and slight lift */
+        .bento-card:hover { border-color: #f97316; transform: translateY(-5px); }
+    </style>
+</head>
+
+<!-- The visible page: light background by default, swaps to dark mode if toggled -->
+<body class="bg-slate-50 text-slate-950 antialiased dark:bg-slate-950 dark:text-slate-100">
+    
+    <!-- Full-screen loading overlay that fades out once the page finishes loading -->
+    <div id="preloader" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950 text-white">
+        <!-- The actual spinning circle -->
+        <div class="loader"></div>
+    </div>
+
+    <!-- Fixed navbar that sticks to the top, changes style in light/dark mode -->
+    <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/95 text-slate-950 backdrop-blur-sm transition duration-300 dark:border-slate-700/80 dark:bg-slate-950/95 dark:text-slate-100">
+        <!-- Inner container that centers content and adds padding -->
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+            <!-- Logo link that takes users back to the homepage -->
+            <a href="index.html" class="group flex items-center gap-4">
+                <!-- Circular logo container with orange ring and hover scale effect -->
+                <div class="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-orange-500 bg-black shadow-lg shadow-orange-500/20 transition duration-300 group-hover:scale-105">
+                    <!-- The actual gym logo image -->
+                    <img src="body bell images/360_F_422129557_tBylYldzJ5KjVTEdRLMkQIaYizThV1PE.jpg" alt="BodyBell Logo" class="h-full w-full object-contain p-2 bg-white">
+                </div>
+                <!-- Brand name and subtitle next to the logo -->
+                <div class="leading-none">
+                    <!-- "BODY" in current text color, "BELL" in orange -->
+                    <h1 class="text-2xl font-black uppercase tracking-wide">BODY<span class="text-orange-500">BELL</span></h1>
+                    <!-- Tiny descriptor under the main name -->
+                    <p class="mt-1 text-[11px] uppercase tracking-[0.45em] text-orange-400">Gym</p>
+                </div>
+            </a>
+
+            <!-- Desktop navigation links, hidden on smaller screens -->
+            <nav class="hidden items-center gap-2 md:flex">
+                <!-- Home link -->
+                <a href="index.html" class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] hover:bg-orange-500 hover:text-black transition">Home</a>
+                <!-- About link -->
+                <a href="about-us.html" class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] hover:bg-orange-500 hover:text-black transition">About</a>
+                <!-- Gallery link -->
+                <a href="gallery.html" class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] hover:bg-orange-500 hover:text-black transition">Gallery</a>
+                <!-- Media link — highlighted orange to show the active page -->
+                <a href="media.html" class="rounded-full bg-orange-500 px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-black">Media</a>
+                <!-- Contact link -->
+                <a href="contact.html" class="rounded-full px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] hover:bg-orange-500 hover:text-black transition">Contact</a>
+            </nav>
+
+            <!-- Dark/light mode toggle button -->
+            <button id="theme-toggle" class="rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-orange-300 transition hover:bg-orange-500 hover:text-black sm:flex">Theme</button>
+        </div>
+    </header>
+
+    <!-- Main page content with top/bottom padding to clear the fixed navbar -->
+    <main class="pt-32 pb-24">
+        <!-- Centered wrapper for all media content -->
+        <div class="mx-auto max-w-7xl px-6">
+            
+            <!-- Page intro heading block -->
+            <div class="mb-16">
+                <!-- Small orange eyebrow label -->
+                <span class="text-[10px] font-black uppercase tracking-[0.4em] text-orange-500">The Media Hub</span>
+                <!-- Big bold italic headline, "Rhythm" popped in orange -->
+                <h1 class="mt-4 text-4xl font-black uppercase italic leading-none sm:text-7xl">The <span class="text-orange-500">Rhythm</span> of Training.</h1>
+            </div>
+
+            <!-- Bento-style grid layout: 12 columns on desktop, 1 column on mobile -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                
+                <!-- Main featured video card spanning 8 columns -->
+                <div class="md:col-span-8 bento-card rounded-[2.5rem] overflow-hidden">
+                    <!-- Video embed container with a 16:9 aspect ratio -->
+                    <div class="aspect-video w-full bg-black overflow-hidden">
+                        
+                        <!-- LOCAL VIDEO PLAYER -->
+                
+                        <video class="h-full w-full object-cover" controls>
+                            <source src="body bell images/Luxury gym interior design! Gym interior design tour! #interiordesign #gyminterior #gymaesthetic - Design Ease with Sagrika (720p, h264).mp4" type="video/mp4">
+                        </video>
+
+                    </div>
+                    <!-- Text details under the video -->
+                    <div class="p-8">
+                        <!-- Tiny indicator dot and label -->
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="h-2 w-2 rounded-full bg-orange-500"></span>
+                            <span class="text-[10px] font-black uppercase tracking-widest opacity-60">Featured Tour</span>
+                        </div>
+                        <!-- Video title -->
+                        <h2 class="text-2xl font-black uppercase italic">Sahara Facility Overview</h2>
+                        <!-- Video description -->
+                        <p class="mt-2 text-sm text-slate-500 max-w-xl">A complete walkthrough of our training floor, equipment, and environment.</p>
+                    </div>
+                </div>
+
+                <!-- Vibrant orange CTA card spanning 4 columns -->
+                <div class="md:col-span-4 bg-orange-500 rounded-[2.5rem] p-8 flex flex-col justify-between text-black shadow-2xl shadow-orange-500/20 border border-black/5">
+                    <!-- Top section of the card -->
+                    <div>
+                        <!-- Bold headline -->
+                        <h3 class="text-4xl font-black uppercase italic leading-none">Train <br>With Us</h3>
+                        
+                        <!-- List of reasons to join -->
+                        <div class="mt-10 space-y-6">
+                            <!-- Reason 1 -->
+                            <div class="border-b border-black/10 pb-4">
+                                <p class="text-xs font-black mb-1 opacity-60">01</p>
+                                <h4 class="text-lg font-black uppercase italic">Elite Coaching</h4>
+                                <p class="text-xs font-bold opacity-80 leading-snug">Professional guidance tailored to your specific body type and fitness goals.</p>
+                            </div>
+
+                            <!-- Reason 2 -->
+                            <div class="border-b border-black/10 pb-4">
+                                <p class="text-xs font-black mb-1 opacity-60">02</p>
+                                <h4 class="text-lg font-black uppercase italic">Modern Gear</h4>
+                                <p class="text-xs font-bold opacity-80 leading-snug">Access to high-performance strength and conditioning equipment at Sahara.</p>
+                            </div>
+
+                            <!-- Reason 3 -->
+                            <div>
+                                <p class="text-xs font-black mb-1 opacity-60">03</p>
+                                <h4 class="text-lg font-black uppercase italic">Community</h4>
+                                <p class="text-xs font-bold opacity-80 leading-snug">Train with Sahara's most dedicated and disciplined fitness team.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Call to action button at the bottom of the card -->
+                    <a href="contact.html" class="mt-8 block w-full rounded-full bg-black py-4 text-center text-[10px] font-black uppercase tracking-widest text-white hover:opacity-90 transition-all shadow-xl">
+                        Join Today
+                    </a>
+                </div>
+
+                <!-- Update card (Top left of the bottom row) -->
+                <div class="md:col-span-4 bento-card rounded-[2.5rem] overflow-hidden flex flex-col">
+                    <!-- Image showing active training on cables to match "Coach-Led Mornings" -->
+                    <!-- Image Reference (In Code Only): Photo by Zeal Creative Studios from Pexels -->
+                    <img src="https://z-cdn-media.chatglm.cn/files/c84fec6d-7444-48f7-86d0-72e729e770f5.jpg?auth_key=1878538678-3e80188fcd6e48d083ddfd57e8c8b33a-0-e9e25017bba3ff41948d069a92f102fc" alt="Coach-led training session" class="h-48 w-full object-cover">
+                    <!-- Text details -->
+                    <div class="p-8 flex-1">
+                        <span class="text-[10px] font-black uppercase text-orange-500">Update</span>
+                        <h3 class="mt-3 text-xl font-bold uppercase italic">Coach-Led Mornings</h3>
+                        <p class="mt-4 text-xs text-slate-500 leading-relaxed">Extra morning classes for early birds building daily consistency.</p>
+                    </div>
+                </div>
+
+                <!-- Testimonial card (Top middle of the bottom row) -->
+                <div class="md:col-span-4 bento-card rounded-[2.5rem] p-8 flex flex-col justify-center bg-slate-900 text-white border-none">
+                    <!-- The actual quote -->
+                    <p class="text-sm italic font-medium leading-relaxed opacity-80">"BodyBell isn't just a gym; it's the rhythm of my growth community in Dansoman."</p>
+                    <!-- Person who said the quote -->
+                    <div class="mt-6 flex items-center gap-3">
+                        <!-- Portrait fitting the "Member Spotlight" -->
+                        <!-- Image Reference (In Code Only): Photo by Mike Jones from Pexels -->
+                        <img src="https://z-cdn-media.chatglm.cn/files/f38f5393-4bc7-429e-9089-c7adf7419bba.jpg?auth_key=1878538678-f7fb7313bc4a401aa9e3bea0b13e0698-0-2c2c86d93b600dee6d77f32aadaea4f9" alt="Member spotlight portrait" class="h-10 w-10 rounded-full object-cover">
+                        <div>
+                            <p class="text-xs font-black uppercase tracking-widest text-orange-500">Member Spotlight</p>
+                            <p class="text-[10px] opacity-50 uppercase">Gold Member</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Facility card (Top right of the bottom row) -->
+                <div class="md:col-span-4 bento-card rounded-[2.5rem] overflow-hidden flex flex-col">
+                    <!-- Image showing a smiling member in the gym environment -->
+                    <!-- Image Reference Photo by RDNE from Pexels -->
+                    <img src="https://z-cdn-media.chatglm.cn/files/49b02dbe-760b-450e-8a9b-8f71e1fc05fc.jpg?auth_key=1878538678-182a6d98e8c44f64bcd6bfdbda49b829-0-eb0830eedc3e95a9bb01ff478db43b61" alt="Gym facility environment" class="h-48 w-full object-cover">
+                    <!-- Text details -->
+                    <div class="p-8 flex-1">
+                        <span class="text-[10px] font-black uppercase text-orange-500">Facility</span>
+                        <h3 class="mt-3 text-xl font-bold uppercase italic">Engineered For Growth</h3>
+                        <p class="mt-4 text-xs text-slate-500 leading-relaxed">Removing excuses and maximizing every minute of your training session.</p>
+                    </div>
+                </div>
+
+                <!-- Full-width live status banner at the very bottom -->
+                <div class="md:col-span-12 bento-card rounded-[2.5rem] p-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                    <!-- Left side: pulsing dot and status text -->
+                    <div class="flex items-center gap-4">
+                        <!-- Orange pulsing dot container -->
+                        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-orange-500/10">
+                            <!-- The actual pulsing dot -->
+                            <div class="h-3 w-3 rounded-full bg-orange-500 animate-pulse"></div>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-orange-500">Live Status</p>
+                            <p class="text-sm font-bold opacity-60">New equipment and extra spacing available now.</p>
+                        </div>
+                    </div>
+                    <!-- Right side: link button to the gallery -->
+                    <a href="gallery.html" class="rounded-full border border-orange-500/30 px-6 py-3 text-[10px] font-black uppercase tracking-widest hover:bg-orange-500 hover:text-black transition">View Recent Media</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Dark footer anchoring the bottom of the page -->
+    <footer class="relative overflow-hidden bg-black text-white">
+        <!-- Four-column grid layout for footer content -->
+        <div class="mx-auto grid max-w-7xl gap-14 px-6 py-20 lg:grid-cols-4">
+            <!-- Column 1: Brand logo and description -->
+            <div>
+                <!-- Footer logo and side text -->
+                <div class="flex items-center gap-4">
+                    <!-- Circular footer logo with orange border -->
+                    <div class="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-4 border-orange-500 bg-black">
+                        <img src="body bell images/360_F_422129557_tBylYldzJ5KjVTEdRLMkQIaYizThV1PE.jpg" alt="Logo" class="h-full w-full object-contain p-2 bg-white">
+                    </div>
+                    <div>
+                        <!-- Brand name, "BELL" in orange -->
+                        <h2 class="text-5xl font-black uppercase tracking-wide">BODY<span class="text-orange-500">BELL</span></h2>
+                        <!-- Subtitle -->
+                        <p class="mt-2 text-sm uppercase tracking-[0.45em] text-orange-400">Gym</p>
+                    </div>
+                </div>
+                <!-- Short paragraph about the gym's vibe -->
+                <p class="mt-8 max-w-sm text-lg leading-relaxed text-slate-300">
+                    Strength. Discipline. Community. BodyBell Gym is more than a gym. It’s a lifestyle built in Dansoman Sahara.
+                </p>
+            </div>
+
+            <!-- Column 2: Page navigation links -->
+            <div>
+                <h3 class="text-2xl font-black uppercase text-orange-500">Explore</h3>
+                <!-- Orange underline accent -->
+                <div class="mt-4 h-1 w-14 rounded-full bg-orange-500"></div>
+                <!-- Link list -->
+                <ul class="mt-8 space-y-5 text-lg text-slate-300">
+                    <li><a href="index.html" class="transition hover:text-orange-500">Home</a></li>
+                    <li><a href="about-us.html" class="transition hover:text-orange-500">About Us</a></li>
+                    <li><a href="gallery.html" class="transition hover:text-orange-500">Gallery</a></li>
+                    <!-- Active page link highlighted in orange -->
+                    <li><a href="media.html" class="text-orange-500">Media Hub</a></li>
+                    <li><a href="contact.html" class="transition hover:text-orange-500">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Programs list (non-interactive) -->
+            <div>
+                <h3 class="text-2xl font-black uppercase text-orange-500">Our Programs</h3>
+                <!-- Orange underline accent -->
+                <div class="mt-4 h-1 w-14 rounded-full bg-orange-500"></div>
+                <!-- Program list -->
+                <ul class="mt-8 space-y-5 text-lg text-slate-300">
+                    <li>Strength Training</li>
+                    <li>Cardio & Mobility</li>
+                    <li>Weightlifting</li>
+                    <li>Personal Coaching</li>
+                    <li>Nutrition Support</li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Contact details -->
+            <div>
+                <h3 class="text-2xl font-black uppercase text-orange-500">Contact Info</h3>
+                <!-- Orange underline accent -->
+                <div class="mt-4 h-1 w-14 rounded-full bg-orange-500"></div>
+                <!-- Contact text blocks -->
+                <div class="mt-8 space-y-6 text-lg leading-relaxed text-slate-300">
+                    <p>hello@bodybellgh.com</p>
+                    <p>+233 54 71 65787</p>
+                    <p>Sahara Road, Dansoman<br>Accra, Ghana</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom strip with copyright info -->
+        <div class="border-t border-white/10 px-6 py-8 text-center">
+            <p class="text-sm uppercase tracking-[0.25em] text-slate-400">
+                © 2026 BodyBell Gym · Designed by Billy Ansah
+            </p>
+        </div>
+    </footer>
+
+    <!-- Page interaction scripts -->
+    <script>
+        // Waits for the whole page (images, iframes, etc.) to finish loading
+        window.addEventListener('load', () => {
+            // Grabs the preloader element
+            const preloader = document.getElementById('preloader');
+            // If it exists, add the class that fades it out
+            if (preloader) {
+                preloader.classList.add('preloader-hidden');
+                // After the fade animation finishes, remove it from the page flow entirely
+                setTimeout(() => { preloader.style.display = 'none'; }, 500);
+            }
+        });
+
+        // Grabs the theme toggle button
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            // Flips the dark class on the HTML tag to swap light/dark modes
+            document.documentElement.classList.toggle('dark');
+        });
+    </script>
+</body>
+</html>
