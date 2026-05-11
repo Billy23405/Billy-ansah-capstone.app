@@ -70,9 +70,9 @@ Photography (Pexels - Free for commercial use):
 - Abdelilah Hibat Allah (Dumbbell interaction)
 - Fire Flintq8 (Community interaction)
 
-**Video:**
+ Video
 - Local video assets owned/created by me.
 
-**Icons & Fonts:**
+Icons & Fonts:
 - SVG icons are hand-coded.
 - Font: Inter by Rasmus Andersson via Google Fonts (Open Font License).
