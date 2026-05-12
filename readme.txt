@@ -3,7 +3,7 @@
 
  BodyBell Gym  Capstone Website Project
 
-ITD 210 —Capstone Website Project
+ITD 210 Capstone Website Project
 Student:Billy Ansah  
 
 Live Site
