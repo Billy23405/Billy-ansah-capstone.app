@@ -38,9 +38,9 @@ Page-Specific Highlights
 - Contact: A styled form with custom focus rings, plus an embedded Google Map.
 
  Accessibility & Performance
-- Contrast & Focus:** I checked the contrast ratios to make sure text is readable. I also added custom `focus-visible` rings (orange, of course) so you can clearly see where you are if you're tabbing through the site.
-- Reduced Motion:** Added a `@media (prefers-reduced-motion: reduce)` query to kill the animations for users who need that.
-- ARIA & Semantics:** Added `aria-expanded` to the mobile menu, `sr-only` text where needed, and proper labels on the form inputs.
+- Contrast & Focus: I checked the contrast ratios to make sure text is readable. I also added custom `focus-visible` rings (orange, of course) so you can clearly see where you are if you're tabbing through the site.
+- Reduced Motion: Added a `@media (prefers-reduced-motion: reduce)` query to kill the animations for users who need that.
+- ARIA & Semantics: Added `aria-expanded` to the mobile menu, `sr-only` text where needed, and proper labels on the form inputs.
 
  Final Reflection
 
@@ -50,10 +50,10 @@ I think the strongest part is the overall vibe and the dark mode. The orange and
 2. What did you learn about responsive design and interactivity this semester? 
 I learned that responsive design isn't just about making columns stack on a phone. You have to tweak padding, font sizes, and how hover states work on touch screens so things don't feel broken. For interactivity, I realized that throwing animations everywhere is annoying. Using `IntersectionObserver` to trigger animations only when you scroll to them feels way more natural and keeps the site from feeling chaotic.
 
-**3. Which piece of feedback changed your approach the most?**  
+3. Which piece of feedback changed your approach the most? 
 The feedback about making it an "engaging user experience" instead of a "static homework site" really clicked for me. I stopped just putting text and images on a screen and started focusing on the rhythm of the site. Adding the preloader, the glassmorphism card effects, and the subtle hover transitions gave it life. 
 
-**4. If you had another month, what would you add or refine next?**  
+4. If you had another month, what would you add or refine next?
 If I had another month, I'd hook the contact form up to a service like Formspree so the messages actually go somewhere. I'd also build a custom JavaScript lightbox for the gallery page so you can click a photo and view it full-screen without leaving the page. Right now, clicking them just opens the image file, which works but isn't the prettiest experience.
 
  Asset Credits
