@@ -8,7 +8,7 @@ Student:Billy Ansah
 
 Live Site
 
-( https://bodybell-capstone.netlify.app)
+(https://billy23405.github.io/Billy-ansah-capstone.app/)
 
 
 
